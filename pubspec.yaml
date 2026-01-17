@@ -1,0 +1,39 @@
+name: adb_foundation
+publish_to: none
+description: "ADB Foundation utilities."
+version: 0.0.1
+homepage: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  multicast_dns: ^0.3.2+8
+  # 目前应该就用了 RuntimeEnvir, 要不要拆出来单独依赖？依赖整个库感觉重了一点
+  # Currently using git dependency due to the need for specific fixes not yet available in the published version.
+  global_repository:
+    git: https://github.com/nightmare-space/global_repository
+  android_api_server_client:
+    git: https://github.com/nightmare-space/android_api_server_client
+  # Logging utility
+  signale:
+    git: git@github.com:nightmare-space/signale.git
+  # PTY support for terminal emulation
+  flutter_pty: ^0.4.1
+  adb_dart:
+    # pubspec 的依赖是空实现
+    # git:
+    #   url: git@github.com:nightmare-space/adb_dart.git
+    #   path: adb_dart
+    path: /Users/lori/Desktop/nightmare-space/dart_adb/adb_dart
+
+dev_dependencies:
+  test: ^1.25.7
+
+
+dependency_overrides:
+  signale:
+    git: git@github.com:nightmare-space/signale.git
